@@ -60,16 +60,16 @@ async def exception_handler(request: Request, exc: Exception, bot: Bot) -> Respo
         await splitter.add(footer)
         await splitter.flush()
 
-        if chat_id_str:
-            chat_id = int(chat_id_str)
-            if chat_id != settings.ROOT_ADMIN_CHAT_ID:
-                await bot.send_message(
-                    chat_id=chat_id,
-                    text="Упс. Сталася помилка 🫠. Розробник отримав сповіщення про неї та постарається виправити баг",
-                    message_thread_id=(
-                        int(message_thread_id_str) if message_thread_id_str else None
-                    ),
-                )
+        # if chat_id_str:
+        #     chat_id = int(chat_id_str)
+        #     if chat_id != settings.ROOT_ADMIN_CHAT_ID:
+        #         await bot.send_message(
+        #             chat_id=chat_id,
+        #             text="Упс. Сталася помилка 🫠. Розробник отримав сповіщення про неї та постарається виправити баг",
+        #             message_thread_id=(
+        #                 int(message_thread_id_str) if message_thread_id_str else None
+        #             ),
+        #         )
     except Exception as e:
         logger.error(e)
 
