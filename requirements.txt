@@ -10,4 +10,5 @@ pandas
 pydantic
 pydantic_settings
 slowapi
+sqlalchemy[asyncio]
 uvicorn
